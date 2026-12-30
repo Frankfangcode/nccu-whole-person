@@ -239,7 +239,10 @@ const fst=f=>{const [a,b]=f.val();return a<b?0:got[f.id]?2:1};
 const PU=(e,h)=>{if(e._h===h)return;e._h=h;e.innerHTML=h},SEL='button,label.pill',HOST='#tabs,#its,#rd,#evs,#nx,#nav,#one,#more,#cab,#mod,#show,#dlg';
 const tile=i=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" fill="#28447f"><g transform="translate(14 14) rotate(-12 18 18) scale(1.6)">${i}</g><g transform="translate(89 89) rotate(10 18 18) scale(1.6)">${i}</g></svg>`)}")`;
 let ac=null,bus,snd=true;try{snd=localStorage.getItem('mt-snd')!='0'}catch{}
-const wake=()=>{if(!snd)return;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const f=ac.createBiquadFilter(),c=ac.createDynamicsCompressor();bus=ac.createGain();bus.gain.value=.5;f.type='lowpass';f.frequency.value=5200;bus.connect(f).connect(c).connect(ac.destination)}if(ac.state=='suspended')ac.resume()}catch{}};
+let ck=[0,-1];
+const tune0=()=>{ac=new (window.AudioContext||window.webkitAudioContext)();const f=ac.createBiquadFilter(),c=ac.createDynamicsCompressor();bus=ac.createGain();bus.gain.value=.5;f.type='lowpass';f.frequency.value=5200;bus.connect(f).connect(c).connect(ac.destination);ck=[performance.now(),-1]};
+/* 每次點擊都檢查：切換 App、來電、鎖屏或換喇叭之後，聲音可能停住。先試著恢復，真的不動就整組重做 */
+const wake=()=>{if(!snd)return;try{const n=performance.now();if(!ac||ac.state=='closed')tune0();else if(n-ck[0]>600){if(ck[1]>=0&&ac.currentTime==ck[1]){ac.close().catch(()=>{});tune0()}else ck=[n,ac.currentTime]}if(ac.state!='running')ac.resume().catch(()=>{})}catch{}};
 const PE=[0,2,4,7,9],nt=(i,b=392)=>b*2**((12*Math.floor(i/5)+PE[(i%5+5)%5])/12);
 /* 木琴般的短音：一個基音加一點高泛音 */
 function ding(f,at=0,v=.2,d=.16){const t=ac.currentTime+at;[[1,v,d],[3.93,v*.28,d*.35]].forEach(([k,g,l])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.004);a.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(a).connect(bus);o.start(t);o.stop(t+l+.02)})}
@@ -283,7 +286,7 @@ function move(d){
   if(!best)return sfx('no');best.focus({preventScroll:true});if(best.matches(SEL))aim2(best);if(!best.closest('#nav'))best.scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'})}
 function wire(){
   top();const b=$('sound');b.setAttribute('aria-pressed',snd);
-  b.onclick=()=>{snd=!snd;b.setAttribute('aria-pressed',snd);try{localStorage.setItem('mt-snd',snd?1:0)}catch{}if(snd){wake();sfx('ok',5)}};
+  b.onclick=()=>{snd=!snd;b.setAttribute('aria-pressed',snd);try{localStorage.setItem('mt-snd',snd?1:0)}catch{}if(snd){wake();sfx('ok',5)}say(snd?'音效打開了':'音效關掉了')};
   addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);addEventListener('click',wake,true);
   document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const t=e.target.closest?.(SEL);t?aim2(t):drop0()});
   document.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')return;const t=e.target.closest?.(SEL);if(t){aim2(t,true);drop0(500)}},true);
