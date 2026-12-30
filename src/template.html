@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我的全人山</title>
 <meta name="claude:search" content="政大全人系統加一頁的互動提案原型。保留原本五大分類，新增一頁我的全人山：學習紀錄滿足條件就能開箱政大校園公仔，像四維堂、達賢圖書館、穿山甲，收進展示櫃並站上 3D 山景。可放入匯出的 JSON 檔、做今天的任務、看五條榮譽彩帶、畢業檢核白話版和履歷草稿。類似集章與扭蛋收集遊戲。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Alfa+Slab+One&display=swap">
 <style>
 :root{--main:#28447f;--ink:#27314a;--soft:#5c667d;--line:#e8e6df;--hot:#dc4a36;--paper:#fffdf9;--lip:#28447f24;--g:clamp(16px,3vw,36px);--r:28px;
 --rib:repeating-linear-gradient(115deg,#ff7a66 0 14px,#ffc83d 14px 28px,#2fd0a8 28px 42px,#5b8cff 42px 56px,#ff9ed2 56px 70px);
@@ -72,7 +72,7 @@ main.enter .in,main.enter #mod>*{animation:in .26s var(--out) backwards}main.ent
 .tl u{position:absolute;top:50%;left:calc(17px + (100% - 34px)*var(--x));width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff}
 #t{position:absolute;inset:0;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}#t::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:34px;height:34px;border-radius:50%;border:0;background:radial-gradient(circle,#fff 0 5px,transparent 6px),var(--main);box-shadow:0 3px 0 #162a5566;transition:transform .16s var(--spring)}#t::-webkit-slider-thumb:hover{transform:scale(1.14)}#t:active::-webkit-slider-thumb{transform:scale(1.22,.9)}#t::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:var(--main)}
 #toast{position:fixed;z-index:29;inset:auto auto 76px 50%;margin:0;border:0;transform:translate(-50%,30px) scale(.8);opacity:0;background:var(--main);color:#fff;border-radius:99px;padding:11px 26px;font-weight:700;transition:transform .24s var(--spring),opacity .12s;pointer-events:none;text-align:center;max-width:90%}#toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:820px){#toast{bottom:104px}}
+#me,#cab,#do{scroll-margin-top:84px}@media(max-width:820px){#toast{bottom:104px}}
 @media(max-width:620px){#tools{max-width:none;left:14px;justify-content:flex-start;top:88px;gap:7px}#tools .pill{padding:0 13px;font-size:14px}#tools #sound{width:44px;padding:0}#zoom{display:none}}
 </style>
 <section id="scene" aria-label="你的山">
@@ -93,6 +93,16 @@ main.enter .in,main.enter #mod>*{animation:in .26s var(--out) backwards}main.ent
 @media(max-width:700px){#do{grid-template-columns:minmax(0,1fr)}#one.g{padding-right:96px}#one .gift{width:104px;right:4px}}
 </style>
 <div class="in"><div class="box" id="do"><div id="one"></div><div id="more"></div></div></div>
+
+<style>
+@@MECSS@@
+</style>
+<div class="in"><section class="box" id="me" aria-label="我的角色">
+<div id="stg"><div id="lv"></div></div>
+<div id="hex"><h2>均衡發展</h2><p id="hx"></p><div id="rd"></div><p class="note" style="text-align:center;margin:0 0 12px">虛線是一年前的你，三圈就是徽章的三階</p><div id="nx"></div></div>
+<div id="wd"><div id="tabs" role="tablist" aria-label="換裝"></div><div id="its"></div></div>
+<div id="evs"></div>
+</section></div>
 
 <style>
 #cab{padding:0;overflow:hidden}
@@ -128,8 +138,8 @@ main.enter .in,main.enter #mod>*{animation:in .26s var(--out) backwards}main.ent
 </style>
 <div class="in"><section class="box" id="pitch"><h2>這個提案動了哪裡</h2><div>
 <section><h3>不動的</h3><ul><li>五大分類、欄位和登入方式</li><li>學生原本填過的所有資料</li><li>個人資料頁，收集完全不會用到</li></ul></section>
-<section><h3>新增的</h3><ul><li>一頁「我的全人山」</li><li>原有四頁最上面各一排收集進度</li><li>沒寫內容的紀錄旁邊，多一顆「寫一句」</li></ul></section>
-<section><h3>需要學校一起決定的</h3><ul><li>讓這一頁讀取本人的紀錄</li><li>要不要新增志工服務欄位</li><li>哪些職稱算一級幹部，競賽要不要分類</li></ul></section>
+<section><h3>新增的</h3><ul><li>一頁「我的全人山」，有角色、六角和會進化的徽章</li><li>原有四頁最上面各一排收集進度</li><li>沒寫內容的紀錄旁邊，多一顆「寫一句」</li></ul></section>
+<section><h3>需要學校一起決定的</h3><ul><li>讓這一頁讀取本人的紀錄</li><li>要不要新增志工服務欄位</li><li>哪些職稱算一級幹部，六項怎麼計分</li></ul></section>
 </div></section></div>
 </div>
 
@@ -161,18 +171,21 @@ form{display:grid;gap:12px}form label{font-weight:700;display:grid;gap:5px}form 
 .pop h2 span{animation:chr .3s var(--spring) calc(.86s + var(--i)*.045s) backwards}@keyframes chr{from{transform:translateY(20px) scale(.4);opacity:0}}.pop .sub,.pop .why,.pop .btns{animation:in .24s var(--out) 1.06s backwards}.pop .btns{animation-delay:1.14s}
 #card img{width:100%;display:block;border-radius:20px;max-height:70vh;object-fit:contain}#card p{margin:12px 0}
 </style>
-<dialog id="dlg"></dialog><dialog id="show"></dialog>
+<dialog id="dlg"></dialog><dialog id="show"></dialog><dialog id="evo"></dialog>
 <dialog id="card"><img id="img" alt="你的山的明信片"><p>長按或按右鍵就能存下來，圖上沒有姓名和學號</p><button class="pill hot" data-close>關閉</button></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script>
-@@FIGS@@
-</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script id="figbin" type="text/plain">@@FIGBIN@@</script>
+<script id="toybin" type="text/plain">@@TOYBIN@@</script>
+<script>THREE.ColorManagement.legacyMode=false;</script>
+<script>@@AVATAR@@</script>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=s=>String(s??'').replace(/[\u2e80-\u2fdf]/g,c=>c.normalize('NFKC')).trim();
 @@DATA@@
+@@FIGS@@
+let FIGS=null;
 /* ---------- 收集：政大的東西 × 全人系統的四個分類 ---------- */
 const MOD={
  mountain:{n:'我的全人山',s:'全人山',b:'#d8e9f1',i:'<path d="M12 3l2.200 3.800L21 20H3L9.800 6.800zM12 7l-3 5.600 1.600 1 1.400-1.600 1.400 1.600 1.600-1z"/>'},
@@ -210,8 +223,9 @@ const fst=f=>{const [a,b]=f.val();return a<b?0:got[f.id]?2:1};
 @@SCENE@@
 @@QUEST@@
 @@CV@@
+@@ME@@
 /* ---------- 手感：音效、彩帶游標、方向鍵 ---------- */
-const PU=(e,h)=>{if(e._h===h)return;e._h=h;e.innerHTML=h},SEL='button,label.pill',HOST='#nav,#one,#more,#cab,#mod,#show,#dlg';
+const PU=(e,h)=>{if(e._h===h)return;e._h=h;e.innerHTML=h},SEL='button,label.pill',HOST='#tabs,#its,#rd,#evs,#nx,#nav,#one,#more,#cab,#mod,#show,#dlg';
 const tile=i=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" fill="#28447f"><g transform="translate(14 14) rotate(-12 18 18) scale(1.6)">${i}</g><g transform="translate(89 89) rotate(10 18 18) scale(1.6)">${i}</g></svg>`)}")`;
 let ac=null,bus,snd=true;try{snd=localStorage.getItem('mt-snd')!='0'}catch{}
 const wake=()=>{if(!snd)return;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const f=ac.createBiquadFilter(),c=ac.createDynamicsCompressor();bus=ac.createGain();bus.gain.value=.5;f.type='lowpass';f.frequency.value=5200;bus.connect(f).connect(c).connect(ac.destination)}if(ac.state=='suspended')ac.resume()}catch{}};
@@ -229,7 +243,7 @@ const tune=e=>{const d=e.dataset;if(d.f){const f=FG.find(x=>x.id==d.f),r=FG.filt
 const tell=e=>{const d=e.dataset;if(d.f){const f=FG.find(x=>x.id==d.f),s=fst(f),[a,b]=f.val();return s==1?`箱子裡有新的公仔，因為你${f.how}了`:s==2?`${f.n}，${f.why()}`:`${f.n}，${f.how}，現在 ${Math.floor(a)}／${b}`}return d.h||(d.p?HP[d.p]:d.q&&Q[+d.q]?Q[+d.q].s:e.getAttribute('aria-label')||e.textContent.trim())};
 const cu={el:null,host:null,k:{},x:0,y:0,w:0,h:0,run:false,off:0};
 /* 畫面重畫後，找回同一個按鈕 */
-const twin=(e,h)=>{if(!h)return null;for(const k of['f','p','q','w','look'])if(e.dataset?.[k]!=null)return h.querySelector(`[data-${k}="${CSS.escape(e.dataset[k])}"]`);return null};
+const twin=(e,h)=>{if(!h)return null;for(const k of['f','p','q','w','look','b','t','i'])if(e.dataset?.[k]!=null)return h.querySelector(`[data-${k}="${CSS.escape(e.dataset[k])}"]`);return null};
 const hold=()=>{const a=document.activeElement,h=a&&a!=document.body?a.closest(HOST):null;return()=>{if(h&&!a.isConnected)twin(a,h)?.focus({preventScroll:true})}};
 function aim2(e,quiet){
   clearTimeout(cu.off);if(e===cu.el&&$('cu').classList.contains('on'))return;const b=$('cu'),r=e.getBoundingClientRect(),was=cu.el&&b.classList.contains('on');cu.el?.classList.remove('at');e.classList.add('at');
@@ -270,14 +284,15 @@ function wire(){
 let stu=null;const pic={};
 function studio(){
   const cv=document.createElement('canvas'),r=new G.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.outputEncoding=G.sRGBEncoding;r.shadowMap.enabled=true;r.shadowMap.type=G.PCFSoftShadowMap;
-  const s=new G.Scene(),d=new G.DirectionalLight('#fff0da',1.65),cam=new G.PerspectiveCamera(24,1,.1,60);d.position.set(3,5,4);d.castShadow=true;d.shadow.mapSize.set(1024,1024);Object.assign(d.shadow.camera,{left:-2,right:2,top:2.4,bottom:-2});d.shadow.normalBias=.02;s.add(new G.HemisphereLight('#ffffff','#a9a0b4',.92),d);
-  const mt=new G.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.8});let cur=null,ang=.42,raf=0;
-  const base=new G.Mesh(new G.CylinderGeometry(1.32,1.4,.14,48),new G.MeshStandardMaterial({color:'#ffffff',roughness:.7}));base.position.y=-.08;base.receiveShadow=true;
-  function put(id,b){if(cur)s.remove(cur);cur=new G.Group();const m=new G.Mesh(three.figs[id].geo,mt);m.castShadow=m.receiveShadow=true;cur.add(m,...three.figs[id].keep.map(k=>k.clone()));s.add(cur);if(b)s.add(base);else s.remove(base);const x=new G.Box3().setFromObject(m),c=x.getCenter(new G.Vector3()),z=Math.max(b?2.9:0,x.getSize(new G.Vector3()).length());cam.position.set(c.x*.3,c.y+z*.72,z*2.12);cam.lookAt(c.x*.3,c.y-(b?.06:0),0)}
+  const s=new G.Scene(),d=new G.DirectionalLight('#fff2dc',.84),cam=new G.PerspectiveCamera(24,1,.1,60);d.position.set(3,5,4);d.castShadow=true;d.shadow.mapSize.set(1024,1024);Object.assign(d.shadow.camera,{left:-2,right:2,top:2.4,bottom:-2});d.shadow.normalBias=.02;s.add(new G.HemisphereLight('#ffffff','#c3bccd',.42),d);
+  const mt=FIGS.K.mat;let cur=null,ang=.42,raf=0;
+  const base=new G.Mesh(new G.CylinderGeometry(1.32,1.4,.14,48),new G.MeshToonMaterial({color:'#fffdf6',gradientMap:FIGS.K.ramp}));base.position.y=-.08;base.receiveShadow=true;
+  function put(id,b){if(cur)s.remove(cur);cur=new G.Group();const m=new G.Mesh(FIGS[id].geo,mt);m.castShadow=m.receiveShadow=true;cur.add(m,...FIGS[id].keep.map(k=>k.clone()));s.add(cur);if(b)s.add(base);else s.remove(base);const x=new G.Box3().setFromObject(cur),c=x.getCenter(new G.Vector3()),z=Math.max(b?2.9:0,x.getSize(new G.Vector3()).length());cam.position.set(c.x*.3,c.y+z*.72,z*2.12);cam.lookAt(c.x*.3,c.y-(b?.06:0),0)}
   r.setPixelRatio(1);r.setSize(320,320,false);cam.aspect=1;cam.updateProjectionMatrix();
   FG.forEach(f=>{put(f.id);cur.rotation.y=.42;r.render(s,cam);pic[f.id]=cv.toDataURL('image/png')});
+  const snap=id=>{r.setPixelRatio(1);r.setSize(320,320,false);cam.aspect=1;cam.updateProjectionMatrix();put(id);cur.rotation.y=.42;r.render(s,cam);pic[id]=cv.toDataURL('image/png')};
   let drag=null;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=e.clientX};cv.onpointermove=e=>{if(drag!=null){ang+=(e.clientX-drag)*.012;drag=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
-  return{cv,live(id){r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(460,400,false);cam.aspect=1.15;cam.updateProjectionMatrix();put(id,true);ang=.42;cancelAnimationFrame(raf);let l=0,t0=0;const go=t=>{if(!$('show').open)return;t0||=t;raf=requestAnimationFrame(go);const dt=Math.min(.05,(t-l)/1000);l=t;if(drag==null&&!calm&&t-t0>2200)ang+=dt*.5;cur.rotation.y=ang;r.render(s,cam)};raf=requestAnimationFrame(go)}}
+  return{cv,snap,live(id){r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(460,400,false);cam.aspect=1.15;cam.updateProjectionMatrix();put(id,true);ang=.42;cancelAnimationFrame(raf);let l=0,t0=0;const go=t=>{if(!$('show').open)return;t0||=t;raf=requestAnimationFrame(go);const dt=Math.min(.05,(t-l)/1000);l=t;if(drag==null&&!calm&&t-t0>2200)ang+=dt*.5;cur.rotation.y=ang;r.render(s,cam)};raf=requestAnimationFrame(go)}}
 }
 const GIFT='<svg class="gift" viewBox="0 0 120 120" aria-hidden="true"><path d="M24 54h72v40a5 5 0 0 1-5 5H29a5 5 0 0 1-5-5z" fill="#f78672"/><path d="M80 54h16v40a5 5 0 0 1-5 5H80z" fill="#dd6853"/><path d="M52 54h16v45H52z" fill="#ffcf57"/><path d="M24 54h72v7H24z" fill="#b8483566"/><g class="ld"><path d="M60 35C50 14 28 14 30 26c1 9 17 10 30 9zM60 35c10-21 32-21 30-9-1 9-17 10-30 9z" fill="#ffcf57"/><path d="M60 35c-7-10-20-13-21-8s11 8 21 8zM60 35c7-10 20-13 21-8s-11 8-21 8z" fill="#dc9f27"/><rect x="17" y="35" width="86" height="21" rx="6" fill="#ffa18f"/><path d="M82 35h15a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H82z" fill="#ee7f6b"/><path d="M52 35h16v21H52z" fill="#ffdc7d"/></g></svg>';
 function card(f,i){const s=fst(f),[a,b]=f.val();return `<button class="fig ${['off','box1',''][s]}" style="--i:${i}" data-f="${f.id}">${s==1?GIFT:pic[f.id]?`<img src="${pic[f.id]}" alt="">`:'<div class="gift"></div>'}<b>${s==1?'可以開箱':f.n}</b><span>${s==1?f.how:f.how}</span>${s==0&&b>1?`<i style="--w:${Math.min(100,a/b*100)}%"></i>`:''}</button>`}
@@ -291,7 +306,7 @@ function next(o){const f=o.k=='desc'?FG.find(f=>f.m=='career'&&f.val()[0]<f.val(
 function ui(){
   const m=MOD[page],rd=cnt(0,1);const lost=hold();document.body.style.backgroundColor=m.b;$('pt').style.setProperty('--pt',tile(m.i));
   PU($('nav').firstElementChild,Object.entries(MOD).map(([k,v])=>`<button data-p="${k}" style="--b:${v.b}" ${k==page?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${v.i}</svg><span class="l">${v.n.replace('學習與','學習<br>與')}</span><span class="s">${v.s}</span>${MS.includes(k)?`<em>${cnt(k)}／5</em>`:k=='mountain'?`<em>${cnt()}／20</em>`+(rd?`<u aria-label="${rd} 個可以開箱">${rd}</u>`:''):''}</button>`).join(''));
-  $('home').hidden=page!='mountain';$('mod').hidden=page=='mountain';Q=quests();$('who').textContent=own?'我的檔案':'示範同學';$('av').textContent=own?'我':'示';
+  $('home').hidden=page!='mountain';$('mod').hidden=page=='mountain';Q=quests();meUi();
   if(page!='mountain'){module();return lost()}
   const dark=items.filter(x=>!x.lit).length,q=Q[0];
   $('sum').textContent=`收集了 ${cnt()} 個政大公仔${dark?`，還有 ${dark} 盞燈沒亮`:''}`;
@@ -334,22 +349,23 @@ function open(f){form=f;const x=f.x,D=$('dlg');
     const bf=cnt(0,1);if(f.k=='desc')ed.desc[id]=v;if(f.k=='pos')ed.pos[id]=v;
     if(f.k=='same'){ed.alias[f.b2]=f.a;Object.keys(ed.alias).forEach(k=>ed.alias[k]==f.b2&&(ed.alias[k]=f.a));msg='合併好了';id=null}
     if(f.k=='vol'){const h=+$('f5').value;if(!(h>0)){$('f5').focus();say('填一下時數');return sfx('no')}ed.vol.push({n:v,h});msg=`志工彩帶多了 ${h} 小時`;id='vol|'+now+'|'+v}
-    D.close();T=now;build();refresh();say(cnt(0,1)>bf?'有新的公仔可以開箱':msg);if(id&&page=='mountain'){$('scene').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});pick(id,true);setTimeout(()=>three?.burst(id),650)}};
+    D.close();T=now;build();refresh(1);say(cnt(0,1)>bf?'有新的公仔可以開箱':msg);if(id&&page=='mountain'){$('scene').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});pick(id,true);setTimeout(()=>three?.burst(id),650)}};
   up(D)}
 let ts;const say=m=>{const e=$('toast');top();sfx('pop');e.textContent=m;e.classList.add('on');clearTimeout(ts);ts=setTimeout(()=>e.classList.remove('on'),2600)};
 const deselect=()=>{three?.sel(null);three?.wide();$('pick').hidden=true};
 function pick(id,near){
+  if(id=='me'){$('me').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});return doll?.wave()}
   if(id?.startsWith('fig|')){const k=id.slice(4),f=FG.find(x=>x.id==k);if(!near)return reveal(k);$('pick').innerHTML=`<b>${f.n}</b><span>${f.how}</span>`;$('pick').hidden=false;return three?.look(id,true)}
   const x=items.find(q=>q.id==id);if(!x)return deselect();
   $('pick').innerHTML=`<b>${esc(x.n)}</b><span>${SEM[x.sem]}・${TY[x.ty][0]}${x.p?'・'+esc(x.p):''}${x.h?'・'+x.h+' 小時':''}${x.t?'<br>'+esc(x.t):''}${x.lit?'':'<br>還沒點亮，補一句就會亮'}</span>`;$('pick').hidden=false;three?.look(id,!!near);if(!x.lit&&!near)open({k:x.ty=='work'?'desc':'pos',x})}
-function refresh(){prog=strands(T);$('t').max=now;$('t').value=T;line();if(three){three.sync();three.set(prog);three.paint();three.stage(Object.fromEntries(FG.map(f=>[f.id,T==now?fst(f):0])))}ui()}
-function go(p){if($('show').open)$('show').close();page=MOD[p]?p:'mountain';try{history.replaceState(null,'','#'+page)}catch{}refresh();scrollTo(0,0);const M=document.querySelector('main');M.classList.remove('enter');void M.offsetWidth;M.classList.add('enter');clearTimeout(go.t);go.t=setTimeout(()=>M.classList.remove('enter'),700)}
+function refresh(act){grade(act);prog=strands(T);$('t').max=now;$('t').value=T;line();if(three){three.sync();three.set(prog);three.paint();three.stage(Object.fromEntries(FG.map(f=>[f.id,T==now?fst(f):0])))}ui()}
+function go(p){document.querySelectorAll('dialog[open]').forEach(d=>d.close());page=MOD[p]?p:'mountain';try{history.replaceState(null,'','#'+page)}catch{}refresh();scrollTo(0,0);const M=document.querySelector('main');M.classList.remove('enter');void M.offsetWidth;M.classList.add('enter');clearTimeout(go.t);go.t=setTimeout(()=>M.classList.remove('enter'),700)}
 let pl=0;function play(){clearInterval(pl);deselect();if(calm)return;T=0;refresh();pl=setInterval(()=>{if(T>=now)return clearInterval(pl);T++;refresh();sfx('tick',T)},900)}
-function load(j,sample){raw=read(j);const ys=[...raw.course.map(c=>c.ay),...raw.terms.map(t=>t[0])].filter(Boolean);base=Math.min(...ys);now=Math.max(...raw.course.map(c=>ix(c.ay,c.s)),...raw.terms.map(t=>ix(...t)));T=now;ed={desc:{},pos:{},alias:{},apart:[],vol:[]};got={};three?.clear();build();if(sample)FG.forEach(f=>{if(fst(f)&&!['siwei','pangolin','gondola'].includes(f.id))got[f.id]=1});refresh();play()}
+function load(j,sample){raw=read(j);const ys=[...raw.course.map(c=>c.ay),...raw.terms.map(t=>t[0])].filter(Boolean);base=Math.min(...ys);now=Math.max(...raw.course.map(c=>ix(c.ay,c.s)),...raw.terms.map(t=>ix(...t)));T=now;ed={desc:{},pos:{},alias:{},apart:[],vol:[]};got={};was=null;three?.clear();build();if(sample)FG.forEach(f=>{if(fst(f)&&!['siwei','pangolin','gondola'].includes(f.id))got[f.id]=1});refresh();play()}
 async function take(f){if(!f)return;try{const j=JSON.parse(await f.text());read(j);own=true;page='mountain';load(j);say(`你有 ${cnt(0,1)} 個公仔可以開箱`)}catch(e){console.warn(e);say('讀不到，請放入全人系統的「資料格式化匯出」檔')}}
-document.addEventListener('click',e=>{const c=k=>e.target.closest(`[data-${k}]`),p=c('p'),q=c('q'),f=c('f'),w=c('w'),l=c('look');
-  const b=e.target.closest(SEL);if(b&&!b.matches('#play,#sound,[data-all]')&&!(f&&fst(FG.find(x=>x.id==f.dataset.f))==1))sfx(b.matches('[data-close],[data-no]')?'back':'ok',tune(b));
-  if(c('close'))return e.target.closest('dialog').close();if(p)return go(p.dataset.p);if(f)return reveal(f.dataset.f);if(q)return open(Q[+q.dataset.q]);if(c('vol'))return open({k:'vol'});
+document.addEventListener('click',e=>{const c=k=>e.target.closest(`[data-${k}]`),p=c('p'),q=c('q'),f=c('f'),w=c('w'),l=c('look'),bb=c('b'),tt=c('t'),ii=c('i'),w1=c('w1');
+  const b=e.target.closest(SEL);if(b&&!b.matches('#play,#sound,[data-all]')&&!(f&&fst(FG.find(x=>x.id==f.dataset.f))==1)&&!ii&&!w1)sfx(b.matches('[data-close],[data-no]')?'back':'ok',tune(b));
+  if(c('close'))return e.target.closest('dialog').close();if(w1){w1.closest('dialog').close();put(+w1.dataset.w1);tab=Math.max(0,TAB.findIndex(q=>q[1].includes(IT[+w1.dataset.w1].s)));wdr();$('me').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});return}if(tt){tab=+tt.dataset.t;return wdr()}if(ii)return put(+ii.dataset.i);if(bb)return info(+bb.dataset.b);if(p)return go(p.dataset.p);if(f)return reveal(f.dataset.f);if(q)return open(Q[+q.dataset.q]);if(c('vol'))return open({k:'vol'});
   if(w){const x=items.find(i=>i.id==w.dataset.w);return open({k:x.ty=='work'?'desc':'pos',x})}
   if(l){$('show').close();if(page!='mountain')go('mountain');clearInterval(pl);T=now;refresh();$('scene').scrollIntoView({block:'start'});pick('fig|'+l.dataset.look,true)}
   if(c('all')){const l=FG.filter(f=>fst(f)==1).map(f=>f.id);l.forEach(i=>got[i]=1);refresh();$('cab').scrollIntoView({behavior:calm?'auto':'smooth'});drop(l,.35);say('全部收進展示櫃了')}});
@@ -361,9 +377,9 @@ $('shot').onclick=async()=>{if(!three)return;deselect();try{await document.fonts
   g.fillStyle='#fff';g.shadowColor='#12323a88';g.shadowBlur=24;g.font='900 92px "Chiron GoRound TC",sans-serif';g.fillText('我的全人山',64,148);g.font='700 38px "Chiron GoRound TC",sans-serif';g.fillText(`${SEM[T]}，收集了 ${cnt()} 個政大公仔`,68,212);g.shadowBlur=0;
   const im=FG.filter(f=>fst(f)==2).slice(-7);let n=im.length;const done=()=>{sfx('snap');$('img').src=c.toDataURL('image/png');up($('card'))};g.fillStyle='#ffffffe6';g.beginPath();g.rect(0,1160,1080,190);g.fill();if(!n)return done();
   im.forEach((f,i)=>{const k=new Image();k.onload=()=>{g.drawImage(k,28+i*148,1172,136,136);g.fillStyle='#28447f';g.textAlign='center';g.font='700 22px "Chiron GoRound TC",sans-serif';g.fillText(f.n,96+i*148,1330);if(!--n)done()};k.src=pic[f.id]})};
-try{if(!G)throw 0;three=init();stu=studio()}catch(e){console.warn(e)}
+const boot=async()=>{try{if(!G)throw 0;await new Promise(r=>setTimeout(r,30));FIGS=await figures(G,toonKit(G));await TOY.loadToyParts(b64($('toybin').textContent));$('figbin').textContent=$('toybin').textContent='';three=init();stu=studio();['capybara'].forEach(stu.snap);refresh();play();doll=closet();hero=three.mount(person);hero.wear(look)}catch(e){console.warn(e)}};
 wire();
-const start=d=>{const h=location.hash.slice(1);if(MOD[h])page=h;load(SAMPLE,1);if(d&&d.ed){ed=d.ed;got=d.got;build();refresh()}};
+const start=d=>{const h=location.hash.slice(1);if(MOD[h])page=h;load(SAMPLE,1);if(d&&d.ed){ed=d.ed;got=d.got;build();refresh()}boot()};
 window.claude?.hot?.snapshot?.(()=>own?{}:{ed,got});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
