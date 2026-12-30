@@ -64,9 +64,9 @@ function closet(){
   const s=new G.Scene(),cam=new G.PerspectiveCamera(22,1,.1,40),d=new G.DirectionalLight('#fff3df',.86);d.position.set(2.2,4,3.4);d.castShadow=true;d.shadow.mapSize.set(1024,1024);Object.assign(d.shadow.camera,{left:-1.8,right:1.8,top:2,bottom:-1.2});d.shadow.normalBias=.02;s.add(d,new G.HemisphereLight('#ffffff','#c9d6b8',.42));
   const fl=new G.Mesh(new G.CylinderGeometry(1.02,1.08,.09,56),new G.MeshToonMaterial({color:'#e9e4d6',gradientMap:FIGS.K.ramp}));fl.position.y=-.05;fl.receiveShadow=true;const pv=new G.Group();s.add(pv);pv.add(fl);const P=person(G,pv);let pet=null,W=0,H=0,drag=null,ang=.28,to=.28;
   const buddy=id=>{if(pet){pv.remove(pet);pet=null}if(id=='none')return;const f=FIGS[id],m=new G.Mesh(f.geo,FIGS.K.mat);m.castShadow=m.receiveShadow=true;pet=new G.Group();pet.add(m,...f.keep.map(k=>k.clone()));const q=id=='magpie'?.34:.44;pet.scale.setScalar(q);pet.position.set(-.62,0,.3);pet.rotation.y=.5;pv.add(pet)};buddy(look.buddy);
-  const size=()=>{W=box.clientWidth;H=box.clientHeight;if(!W)return;r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(box);size();
+  const view=()=>{const x=W<560?-.2:0;cam.position.set(x,1.35,6.1);cam.lookAt(x,.68,0)};
+  const size=()=>{W=box.clientWidth;H=box.clientHeight;if(!W)return;r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();view()};new ResizeObserver(size).observe(box);size();
   let vis=false,last=0;new IntersectionObserver(e=>vis=e.at(-1).isIntersecting).observe(box);
-  const view=()=>{cam.position.set(0,1.35,6.1);cam.lookAt(0,.68,0)};
   const tick=ms=>{requestAnimationFrame(tick);if(!vis||page!='mountain')return;const t=ms/1000,dt=Math.min(.05,t-last);last=t;TOY.nextBoneFrame();if(drag==null&&!calm)ang+=(to-ang)*(1-Math.exp(-dt*3));pv.rotation.y=ang;P.tick(t,dt);if(pet&&!calm)pet.position.y=Math.max(0,Math.sin(t*3.1))*.035;r.render(s,cam)};
   let mv=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=e.clientX;mv=0};cv.onpointermove=e=>{if(drag!=null){ang+=(e.clientX-drag)*.013;mv+=Math.abs(e.clientX-drag);drag=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>{if(drag!=null&&mv<6){P.wave();sfx('ok',7)}drag=null;to=.28+Math.round((ang-.28)/6.2832)*6.2832};
   /* 衣櫃縮圖：真的把每件穿起來拍一張 */

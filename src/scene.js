@@ -111,7 +111,7 @@ function init(){
   const tips=ST.map(s=>{const e=document.createElement('span');e.style.setProperty('--k',s.c);$('tips').append(e);return e});
   const sparks=[];function burst(id){const o=find(id);if(!o||calm)return;for(let i=0;i<22;i++){const m=new G.Mesh(SP,mt(['#ffe08a','#ff7a66','#ffffff'][i%3],1));m.scale.setScalar(.05);m.position.copy(o.pos);m.position.y+=.4;m.userData.v=new G.Vector3((Math.random()-.5)*2.4,1.6+Math.random()*1.8,(Math.random()-.5)*2.4);m.userData.l=1;sc.add(m);sparks.push(m)}}
   const paint=()=>{const full=ST.filter((s,i)=>prog[i]&&prog[i][0]>=1),n=fg.attributes.position.count,c=new G.Color();for(let i=0;i<n;i++){const y=(f0[i*3+1]-1.375)/.75;c.set(full.length?full[Math.min(full.length-1,Math.floor((1-y)*full.length))].c:'#ffffff');fcol.set([c.r,c.g,c.b],i*3)}fg.attributes.color.needsUpdate=true};
-  const aim=()=>{const d=36.5*ds*Math.max(1,1.12/cam.aspect);cam.position.set(Math.sin(az)*Math.cos(el)*d,ty+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.lookAt(0,ty,0)};
+  const aim=()=>{const d=36.5*ds*Math.max(1,1.12/cam.aspect);cam.position.set(Math.sin(az)*Math.cos(el)*d,ty+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);{const u=cam.aspect<.95&&ds>.75?1.7:0;cam.position.y+=u;cam.lookAt(0,ty+u,0)}};
   let vis=true;const io=new IntersectionObserver(e=>vis=e.at(-1).isIntersecting);io.observe(box);let last=0;const v1=new G.Vector3();
   function tick(ms){
     requestAnimationFrame(tick);if(!vis||page!='mountain')return;const t=ms/1000,dt=Math.min(.05,t-last);last=t;const E=calm?1:1-Math.exp(-dt*4);
