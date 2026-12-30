@@ -1,0 +1,7 @@
+const plain=t=>t.flatMap(([k,v])=>[...v.matchAll(/\[([^\]]+)\]/g)].map(m=>{const s=m[1].replace(/[（(].*[）)]/,'');let r;if(r=s.match(/^(.+?)[尚]?[缺欠](\d+)學分/))return[`${r[1].replace('外文通','外文通識')}還差 ${r[2]} 學分`,'選課時優先排進去'];if(r=s.match(/^群(.)缺(\d+)門/))return[`群 ${r[1]} 還差 ${r[2]} 門`,'從系上的群修清單裡選'];if(r=s.match(/^缺(.+?)(\d*)$/))return[r[1]+(r[2]?' '+r[2]:''),'必修，還沒有通過紀錄'];return[s,'原系統的文字']}));
+const DIR=[['資料與軟體',/程式|資料|系統|軟體|AI|人工智慧|機器學習|計算機|統計|深度|黑客|Dev|數據|演算/i],['商業與金融',/商|金融|財|投資|管理|經濟|會計|企業|創業|貿易|策略/],['行銷與社群',/行銷|媒體|社群|設計|公關|寫作|口語|創作|內容|聲音|品牌/]];
+function resume(){
+  const re=DIR[dir][1],sc=x=>(re.test(x.n+(x.t||'')+(x.p||''))?4:0)+(TOP3.test(x.p||'')?3:0)+x.sem*.3,top=(ty,f,n,w)=>{const l=items.filter(x=>x.ty==ty&&f(x)).sort((a,b)=>sc(b)-sc(a)).slice(0,n).map(w);return l};
+  const best={};items.filter(x=>x.ty=='lang').forEach(x=>{if(!best[x.n]||x.sem>=best[x.n].sem)best[x.n]=x});
+  const S=[['經歷',top('work',x=>x.t,4,x=>`${x.n}（${SEM[x.sem]}，${x.h} 小時）：${x.t}`)],['社團與領導',top('club',x=>x.p,4,x=>`${x.n} ${x.p}（${SEM[x.sem]}）`)],['競賽',top('contest',x=>1,5,x=>x.n.includes(x.p)?x.n:`${x.n} ${x.p}`)],['相關課程',items.filter(x=>x.ty=='course'&&re.test(x.n)).slice(-8).map(x=>x.n)],['國際與志工',[...top('intl',x=>1,3,x=>`${x.n}（${x.p}）`),...top('vol',x=>1,3,x=>`${x.n} ${x.h} 小時`)]],['語言',Object.values(best).map(x=>`${x.n} ${x.p}`)]];
+  return `目標方向：${DIR[dir][0]}\n`+(avg?`平均成績：${raw.avg}\n`:'')+S.filter(s=>s[1].length).map(s=>`\n${s[0]}\n`+(s[0]=='相關課程'?'・'+[...new Set(s[1])].join('、'):s[1].map(x=>'・'+x).join('\n'))).join('\n')}
