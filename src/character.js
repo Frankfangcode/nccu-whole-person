@@ -93,7 +93,7 @@ function meUi(){
   const nx=me.map((m,i)=>[m.s>2?9:1-(m.f-m.s),i]).sort((a,b)=>a[0]-b[0])[0][1],lo=me.map((m,i)=>[m.f,i]).sort((a,b)=>a[0]-b[0])[0][1],d=DIM[nx],T0=[...TT].reverse().find(t=>lvl>=t[0]);
   PU($('lv'),`<b>Lv.<span>${lvl}</span></b><div>${T0[1]}<i class="bar" style="--w:${lvl>19?100:Math.round(xp*100)}%"></i></div>`);
   $('hx').textContent=bal?`六項都點亮了，最有空間的是${DIM[lo].n}`:`還有 ${me.filter(m=>!m.s).length} 項沒點亮，六項都到第一階就能披上彩帶`;radar();
-  PU($('nx'),me[nx].s>2?'<div><b>六項都到最高階了</b></div>':`<div><b>${d.n}快進化了</b><span>${left(nx)}，會拿到「${IT.find(x=>x.id==d.r[me[nx].s]).n}」</span></div>${d.k=='vol'?'<button class="pill" data-vol>登錄一次</button>':`<button class="pill" data-b="${nx}">怎麼做</button>`}`);
+  PU($('nx'),me[nx].s>2?'<div><b>六項都到最高階了</b></div>':`<div><b>${d.n}快進化了</b><span>${left(nx)}，<em class="nb2">送「${IT.find(x=>x.id==d.r[me[nx].s]).n}」</em></span></div>${d.k=='vol'?'<button class="pill" data-vol>登錄一次</button>':`<button class="pill" data-b="${nx}">怎麼做</button>`}`);
   PU($('evs'),DIM.map((d,i)=>`<button class="ev" data-b="${i}" data-h="${d.n}，看哪些紀錄算進來">${badge(i,me[i].s)}<div><b>${d.full||d.n}</b><div class="stp" style="--k:${d.c}">${[0,1,2].map(j=>`<i style="--w:${Math.max(0,Math.min(1,me[i].f-j))*100}%"></i>`).join('')}</div><span>${me[i].s>2?'最高階了':`下一階給「${IT.find(x=>x.id==d.r[me[i].s]).n}」`}</span></div><p class="gap">${me[i].s>2?'滿<b class="w">階</b>':need(Math.round((d.t[me[i].s]-me[i].v)*10)/10,d.u)}</p></button>`).join(''));wdr();
   $('who').textContent=(own?'我的檔案':'示範同學')+`，Lv.${lvl}`}
 /* 算一次六項；做了事情之後如果升階，就播進化 */
