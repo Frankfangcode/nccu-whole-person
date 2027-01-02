@@ -1,10 +1,10 @@
 /* ---------- 角色：六角、等級、會進化的徽章、換裝 ---------- */
 const DIM=[
+ {k:'vol',n:'公共參與',s:'公共參與',full:'社會影響及公共事務參與',c:'#ff7a66',p:'diverse',t:[1,60,200],u:'小時',i:'<path d="M12 21C5 15.500 2 12.300 2 8.500A5.200 5.200 0 0 1 7.200 3.300c2 0 3.700 1 4.800 2.700a5.700 5.700 0 0 1 4.800-2.700A5.200 5.200 0 0 1 22 8.500c0 3.800-3 7-10 12.500z"/>',r:['vest','white','pangolin'],how:'志工服務、國際志工、USR 與社會創新、公共事務的時數'},
  {k:'study',n:'課業表現',c:'#5b8cff',p:'learning',t:[2,5,8],u:'分',i:MOD.learning.i,r:['round','shirt','gown'],how:'修到的學分、平均成績和獎學金'},
  {k:'intl',n:'國際參與',c:'#2fc79f',p:'diverse',t:[1,3,6],u:'分',i:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 2.300V11H8.100c.2-3.300 1.300-5.800 2.900-6.700zM6.100 11H4.100a8 8 0 0 1 3.300-5.500A14 14 0 0 0 6.100 11zm0 2c.1 2.200.6 4.100 1.300 5.500A8 8 0 0 1 4.100 13zm2 0H11v6.700C9.400 18.800 8.300 16.300 8.100 13zm4.900 6.700V13h2.900c-.2 3.300-1.300 5.800-2.900 6.700zm3.600-1.200c.7-1.400 1.200-3.300 1.300-5.500h2a8 8 0 0 1-3.300 5.500zM17.900 11c-.1-2.200-.6-4.100-1.300-5.500A8 8 0 0 1 19.900 11zm-2 0H13V4.300c1.600.9 2.700 3.400 2.900 6.700z"/>',r:['stripe','magpie','bagred'],how:'國際活動、交換和外語檢定'},
  {k:'club',n:'社團參與',c:'#f5b92e',p:'diverse',t:[1,6,12],u:'分',i:'<path d="M4 2h2v20H4zM7 3c4-1.600 6 1.600 9.500.6L21 2.500 18.500 8 21 13.500c-4.500 1.700-7-1.700-14 0z"/>',r:['hood','navy','capybara'],how:'參加社團、擔任幹部和聽講座'},
  {k:'sport',n:'體育表現',c:'#f27fb9',p:'honor',t:[1,4,8],u:'分',i:'<path d="M14.500 2a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM5 9l5.500-2.600 3.700 1.900 1.600 2.900 3.700.8-.5 2-4.600-1-1.200-2-1.700 3.400 3.100 2.700L13 22l-2.200-.6 1-4.100-3.300-2.700L6.200 18 2 17.500l.3-2.200 2.900.2L8.900 9.100 6.200 10.400 5.500 13l-2.100-.5z"/>',r:['sport','swim','eagle'],how:'系隊、系際盃、校外比賽和體育課'},
- {k:'vol',n:'志工服務',c:'#ff7a66',p:'diverse',t:[1,60,200],u:'小時',i:'<path d="M12 21C5 15.500 2 12.300 2 8.500A5.200 5.200 0 0 1 7.200 3.300c2 0 3.700 1 4.800 2.700a5.700 5.700 0 0 1 4.800-2.700A5.200 5.200 0 0 1 22 8.500c0 3.800-3 7-10 12.500z"/>',r:['vest','white','pangolin'],how:'志工服務的時數'},
  {k:'work',n:'職涯實作',c:'#9b87f5',p:'career',t:[1,6,14],u:'分',i:MOD.career.i,r:['rect','suit','bagblack'],how:'實習、工作和學術類競賽'}];
 const STG=['還沒點亮','第一階','第二階','第三階'],TT=[[1,'山下新生'],[4,'過了道南橋'],[8,'爬上好漢坡'],[12,'半山腰的人'],[16,'雲上的人'],[20,'站上山頂']];
 /* 每一項怎麼算。證據一筆一筆列出來，點徽章就看得到 */
@@ -16,7 +16,7 @@ function tally(t){
     if(x.ty=='intl')ad('intl',x.n,1);if(x.ty=='lang'&&!L.has(x.n)){L.add(x.n);ad('intl',x.n,1)}
     if(x.ty=='club'){if(/系隊|校隊|球隊|泳隊|田徑隊|代表隊/.test(x.n))ad('sport',x.n,1);const l=LEAD.test(x.p||'');ad('club',x.n+(l?'，'+x.p:''),l?2:1)}if(x.ty=='talk')ad('club',x.n,.5);
     if(x.ty=='course'&&s)ad('sport',x.n,.5);if(x.ty=='contest')ad(s?'sport':'work',x.n+(x.p?'，'+x.p:''),1+(w?1:0)+(x.in?0:1));
-    if(x.ty=='vol')ad('vol',x.n,x.h||0);if(x.ty=='work')ad('work',x.n+(x.t?'':'，還沒寫內容'),1+(x.h||0)/100+(x.t?.5:0))});
+    if(x.ty=='vol'){ad('vol',x.n+'，'+PUB[x.kk],x.h||0);if(x.kk==1)ad('intl',x.n,1)}if(x.ty=='work')ad('work',x.n+(x.t?'':'，還沒寫內容'),1+(x.h||0)/100+(x.t?.5:0))});
   if(t==now)for(let i=0;i<raw.abroad;i++)ad('intl','交換紀錄',2);
   return DIM.map(d=>{const l=o[d.k].sort((p,q)=>q[1]-p[1]),v=Math.round(l.reduce((s,x)=>s+x[1],0)*10)/10,[p,q,r]=d.t,f=v>=r?3:v>=q?2+(v-q)/(r-q):v>=p?1+(v-p)/(q-p):v/p;return{v,l,f,s:Math.floor(f+1e-6)}})}
 let me=[],ago=[],was=null,bal=false,lvl=1,xp=0;
@@ -37,7 +37,7 @@ const IT=[['outfit','tee','T 恤短褲'],['outfit','hood','NCCU 帽 T'],['outfit
 const TAB=[['衣服',['outfit']],['髮型',['hair','hairC','skin']],['帽子眼鏡',['hat','glasses']],['背包彩帶',['bag','sash']],['夥伴',['buddy']]],BC={bagred:'#d9433d',bagblack:'#33363f'};
 const L0={outfit:'tee',hair:'player',hairC:'#5a3c2c',skin:'#ffd9c6',hat:'none',glasses:'none',bag:'#ffc23a',sash:'none',buddy:'none'};let look={...L0},tab=0,seen=new Set,tried=0;
 try{const s=JSON.parse(localStorage.getItem('mt-look')||'null');if(s)for(const k in L0)if(IT.some(i=>i.s==k&&i.id==s[k]))look[k]=s[k]}catch{}
-const open6=i=>!i.g||(i.g[0]<0?bal:me[i.g[0]]?.s>=i.g[1]),from=i=>!i.g?'':i.g[0]<0?'六項都到第一階':`${DIM[i.g[0]].n.slice(0,2)}${STG[i.g[1]]}`;
+const open6=i=>!i.g||(i.g[0]<0?bal:me[i.g[0]]?.s>=i.g[1]),from=i=>!i.g?'':i.g[0]<0?'六項都到第一階':`${DIM[i.g[0]].s||DIM[i.g[0]].n.slice(0,2)}${STG[i.g[1]]}`;
 function dress(L){
   const sh=TOY.shade,bag=L.bag=='none'?null:BC[L.bag]||L.bag,p={SKIN:L.skin,HAIR:L.hairC,BROW:L.hairC=='#c9a154'?'#8f6e30':L.hairC,SHIRT:'#fbfaf6',SOCK:'#fdfdfa',CAP:'#e8463c',TIE:'#6b3f8f',GLASS:'#2a2c4a',VEST:'#ff7a66',BAG:bag||'#ffc23a',BAG2:sh(bag||'#ffc23a',.8),TOP:'#58aee8',TOP2:'#4a97cc',PANTS:'#33447a',SHOE:'#f8f7f3',SOLE:'#e2554a',TRIM:'#e9574c'},O=L.outfit;
   const set=o=>Object.assign(p,o),cap=L.hat!='none',hd=cap?'head.ncap':'head.'+L.hair,fc=/bob|long|updo/.test(L.hair)&&!cap?'face.b':'face.player',gl=L.glasses!='none'?['glasses.'+L.glasses]:[],npc=(top,bot,...x)=>({parts:[hd,fc,'top.'+top,'bottom.'+bot,...x,...gl,...bag?['extra.bag']:[]],palette:p,npcBody:true,print:'',capPrint:cap});
@@ -94,11 +94,11 @@ function meUi(){
   PU($('lv'),`<b>Lv.<span>${lvl}</span></b><div>${T0[1]}<i class="bar" style="--w:${lvl>19?100:Math.round(xp*100)}%"></i></div>`);
   $('hx').textContent=bal?`六項都點亮了，最有空間的是${DIM[lo].n}`:`還有 ${me.filter(m=>!m.s).length} 項沒點亮，六項都到第一階就能披上彩帶`;radar();
   PU($('nx'),me[nx].s>2?'<div><b>六項都到最高階了</b></div>':`<div><b>${d.n}快進化了</b><span>${left(nx)}，會拿到「${IT.find(x=>x.id==d.r[me[nx].s]).n}」</span></div>${d.k=='vol'?'<button class="pill" data-vol>登錄一次</button>':`<button class="pill" data-b="${nx}">怎麼做</button>`}`);
-  PU($('evs'),DIM.map((d,i)=>`<button class="ev" data-b="${i}" data-h="${d.n}，看哪些紀錄算進來">${badge(i,me[i].s)}<div><b>${d.n}</b><div class="stp" style="--k:${d.c}">${[0,1,2].map(j=>`<i style="--w:${Math.max(0,Math.min(1,me[i].f-j))*100}%"></i>`).join('')}</div><span>${left(i)}</span></div></button>`).join(''));wdr();
+  PU($('evs'),DIM.map((d,i)=>`<button class="ev" data-b="${i}" data-h="${d.n}，看哪些紀錄算進來">${badge(i,me[i].s)}<div><b>${d.full||d.n}</b><div class="stp" style="--k:${d.c}">${[0,1,2].map(j=>`<i style="--w:${Math.max(0,Math.min(1,me[i].f-j))*100}%"></i>`).join('')}</div><span>${me[i].s>2?'最高階了':`下一階給「${IT.find(x=>x.id==d.r[me[i].s]).n}」`}</span></div><p class="gap">${me[i].s>2?'滿<b class="w">階</b>':need(Math.round((d.t[me[i].s]-me[i].v)*10)/10,d.u)}</p></button>`).join(''));wdr();
   $('who').textContent=(own?'我的檔案':'示範同學')+`，Lv.${lvl}`}
 /* 算一次六項；做了事情之後如果升階，就播進化 */
 function grade(act){me=tally(now);ago=tally(Math.max(0,now-2));bal=me.every(m=>m.s>0);const s=me.reduce((a,m)=>a+m.f,0)/18*19;lvl=1+Math.floor(s+1e-6);xp=s-Math.floor(s);
   if(was&&act){const i=me.findIndex((m,i)=>m.s>was[i]);if(i>=0){const a=was[i];setTimeout(()=>evolve(i,a),900)}}was=me.map(m=>m.s)}
 function evolve(i,a){const D=$('evo'),d=DIM[i],s=me[i].s,it=IT.find(x=>x.id==d.r[s-1]);if(document.querySelector('dialog[open]'))return;D.style.setProperty('--b',MOD[d.p].b);
   D.innerHTML=`<div id="eb">${calm?'':badge(i,a,'o')}${badge(i,s,'nw2')}${calm?'':paper()}</div><h2>${d.n}徽章進化了</h2><p class="sub">從${STG[a]}到${STG[s]}</p><p class="why"><b>拿到新造型</b><br>${it.n}</p><div class="btns"><button class="pill hot" data-w1="${IT.indexOf(it)}">馬上換上</button><button class="pill" data-close>先收著</button></div>`;up(D);sfx('open')}
-function info(i){const d=DIM[i],m=me[i],D=$('dlg');D.innerHTML=`<h2>${d.n}</h2><p class="sub">看的是${d.how}</p><div class="lad">${[1,2,3].map(s=>`<div class="${m.s==s?'cur':''}">${badge(i,m.s>=s?s:0)}<b>${STG[s]}</b><span>${d.t[s-1]} ${d.u}<br>${IT.find(x=>x.id==d.r[s-1]).n}</span></div>`).join('')}</div><h3 style="font-size:18px">算進來的紀錄，共 ${m.v} ${d.u}</h3><ul class="why2">${m.l.map(x=>`<li>${esc(x[0])}<span>${x[1]} ${d.u}</span></li>`).join('')||'<li>還沒有紀錄</li>'}</ul><div class="btns"><button class="pill hot" data-p="${d.p}">去${MOD[d.p].n}</button><button class="pill" data-close>關閉</button></div>`;up(D)}
+function info(i){const d=DIM[i],m=me[i],D=$('dlg');document.querySelectorAll('dialog[open]').forEach(d=>d.close());D.className='';D.innerHTML=`<h2>${d.full||d.n}</h2><p class="sub">看的是${d.how}</p><div class="lad">${[1,2,3].map(s=>`<div class="${m.s==s?'cur':''}">${badge(i,m.s>=s?s:0)}<b>${STG[s]}</b><span>${d.t[s-1]} ${d.u}<br>${IT.find(x=>x.id==d.r[s-1]).n}</span></div>`).join('')}</div><h3 style="font-size:18px">算進來的紀錄，共 ${m.v} ${d.u}</h3><ul class="why2">${m.l.map(x=>`<li>${esc(x[0])}<span>${x[1]} ${d.u}</span></li>`).join('')||'<li>還沒有紀錄</li>'}</ul><div class="btns"><button class="pill hot" data-p="${d.p}">去${MOD[d.p].n}</button><button class="pill" data-close>關閉</button></div>`;up(D)}

@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / "src" if (ROOT / "src").exists() else ROOT
 TEXT = {"@@FIGS@@": "figures.js", "@@DATA@@": "data.js", "@@SCENE@@": "scene.js", "@@QUEST@@": "quests.js",
-        "@@CV@@": "resume.js", "@@ME@@": "character.js", "@@MECSS@@": "character.css", "@@AVATAR@@": "avatar.min.js"}
+        "@@CV@@": "resume.js", "@@ME@@": "character.js", "@@MECSS@@": "character.css", "@@PLAN@@": "plan.js", "@@PLANCSS@@": "plan.css", "@@AVATAR@@": "avatar.min.js"}
 BINARY = {"@@FIGBIN@@": "figures.bin", "@@TOYBIN@@": "toy-parts.bin"}
 
 page = (SRC / "template.html").read_text(encoding="utf-8")

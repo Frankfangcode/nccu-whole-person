@@ -92,6 +92,10 @@ main.enter .in,main.enter #mod>*{animation:in .26s var(--out) backwards}main.ent
 .q{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:2px dotted var(--line)}.q:last-child{border:0}.q b{display:block}.q span{color:var(--soft);font-size:14px;line-height:1.45;display:block}.q>svg{width:44px;height:44px;padding:10px;border-radius:15px;background:var(--b);fill:var(--main)}
 @media(max-width:700px){#do{grid-template-columns:minmax(0,1fr)}#one.g{padding-right:96px}#one .gift{width:104px;right:4px}}
 </style>
+<style>
+@@PLANCSS@@
+</style>
+<div class="in"><section class="box" id="diag" aria-label="自我診斷歷程"></section></div>
 <div class="in"><div class="box" id="do"><div id="one"></div><div id="more"></div></div></div>
 
 <style>
@@ -103,6 +107,11 @@ main.enter .in,main.enter #mod>*{animation:in .26s var(--out) backwards}main.ent
 <div id="wd"><div id="tabs" role="tablist" aria-label="換裝"></div><div id="its"></div></div>
 <div id="evs"></div>
 </section></div>
+
+<style>
+.sash{height:28px;background:#eceef3;margin:6px 0 8px;overflow:hidden;border-radius:9px 0 0 9px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}.sash i{display:block;height:100%;width:var(--w);border-radius:0 9px 9px 0;background:repeating-linear-gradient(45deg,#ffffff4d 0 6px,transparent 6px 12px) 0 0/16.97px 16.97px,var(--k);transition:width .5s var(--out);animation:sash 1.4s linear infinite}@keyframes sash{to{background-position:16.97px 0,0 0}}
+</style>
+<div class="in"><section class="box" id="rib"></section></div>
 
 <style>
 #cab{padding:0;overflow:hidden}
@@ -124,22 +133,18 @@ main.enter .in,main.enter #mod>*{animation:in .26s var(--out) backwards}main.ent
 </style>
 <div class="in"><section class="box" id="cab"></section></div>
 
-<style>
-#rib h2{font-size:clamp(22px,2.4vw,28px)}#rib ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:16px 0 14px}
-#rib li b{display:block;font-weight:900}#rib li span{display:block;font-size:14px;color:var(--soft);line-height:1.45}
-.sash{height:28px;background:#eceef3;margin:6px 0 8px;overflow:hidden;border-radius:9px 0 0 9px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}.sash i{display:block;height:100%;width:var(--w);border-radius:0 9px 9px 0;background:repeating-linear-gradient(45deg,#ffffff4d 0 6px,transparent 6px 12px) 0 0/16.97px 16.97px,var(--k);transition:width .5s var(--out);animation:sash 1.4s linear infinite}@keyframes sash{to{background-position:16.97px 0,0 0}}
-@media(max-width:900px){#rib ul{grid-template-columns:minmax(0,1fr);gap:12px}}
-</style>
-<div class="in"><section class="box" id="rib"></section></div>
+
+
+<div class="in"><div class="box" id="shop"></div></div>
 
 <style>
 #pitch h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}#pitch div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}#pitch h3{font-size:18px;margin-bottom:6px}#pitch li{padding:7px 0;border-top:2px dotted var(--line)}
 @media(max-width:900px){#pitch div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="in"><section class="box" id="pitch"><h2>這個提案動了哪裡</h2><div>
-<section><h3>不動的</h3><ul><li>五大分類、欄位和登入方式</li><li>學生原本填過的所有資料</li><li>個人資料頁，收集完全不會用到</li></ul></section>
-<section><h3>新增的</h3><ul><li>一頁「我的全人山」，有角色、六角和會進化的徽章</li><li>原有四頁最上面各一排收集進度</li><li>沒寫內容的紀錄旁邊，多一顆「寫一句」</li></ul></section>
-<section><h3>需要學校一起決定的</h3><ul><li>讓這一頁讀取本人的紀錄</li><li>要不要新增志工服務欄位</li><li>哪些職稱算一級幹部，六項怎麼計分</li></ul></section>
+<section><h3>不動的</h3><ul><li>後台、資料庫、欄位和登入方式</li><li>系統原本的升級，這一頁等方向確定再接</li><li>學生填過的所有資料</li><li>個人資料頁，收集完全不會用到</li></ul></section>
+<section><h3>新增的</h3><ul><li>前端一頁「我的全人山」，只讀取既有資料</li><li>自我診斷歷程的進度條，每一項都寫出還差多少</li><li>社會影響及公共事務參與，從培訓和國際活動整理出來</li><li>五條彩帶的標準、每年進度和要留的證明</li></ul></section>
+<section><h3>需要學校一起決定的</h3><ul><li>哪些活動算公共參與，USR 和社會創新算不算進彩帶</li><li>五條彩帶的標準要不要調</li><li>六項怎麼計分，哪些職稱算一級幹部</li><li>獎品內容和現場挑戰賽的門檻</li></ul></section>
 </div></section></div>
 </div>
 
@@ -182,7 +187,7 @@ form{display:grid;gap:12px}form label{font-weight:700;display:grid;gap:5px}form 
 @media(max-width:400px){.q{grid-template-columns:minmax(0,1fr) auto}.q>svg{display:none}#bar .new{font-size:12px;padding-inline:8px}}
 @media(max-height:560px){#scene{height:calc(100vh - 122px);height:calc(100svh - 122px);min-height:230px}#zoom{display:none}#ttl h1{font-size:26px}#tools .l{display:none}#tools .sl{display:inline!important}#stg{height:270px!important}main{padding-bottom:88px}#nav button{padding:3px 0 4px!important}#rd{width:min(100%,420px)}#time{bottom:10px}}
 </style>
-<dialog id="dlg"></dialog><dialog id="show"></dialog><dialog id="evo"></dialog>
+<dialog id="dlg"></dialog><dialog id="show"></dialog><dialog id="evo"></dialog><dialog id="game"></dialog>
 <dialog id="card"><img id="img" alt="你的山的明信片"><p>長按或按右鍵就能存下來，圖上沒有姓名和學號</p><button class="pill hot" data-close>關閉</button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
@@ -227,16 +232,17 @@ const FG=[
  ['tea','diverse','包種茶','參加五場講座或活動',()=>[ty('talk').length,5],()=>`參加過 ${ty('talk').length} 場`],
  ['pavilion','diverse','待曦亭','擔任一次一級幹部',()=>[ty('club',x=>LEAD.test(x.p||'')).length,1],()=>last(ty('club',x=>LEAD.test(x.p||'')))],
  ['duxian','diverse','渡賢橋','第一次國際活動',()=>[ty('intl').length+raw.abroad,1],()=>last(ty('intl'))||'交換紀錄'],
- ['firefly','diverse','醉夢湖螢火蟲','登錄一次志工服務',()=>[ty('vol').length,1],()=>last(ty('vol'))]
+ ['firefly','diverse','醉夢湖螢火蟲','登錄一次公共參與',()=>[ty('vol').length,1],()=>last(ty('vol'))]
 ].map(a=>({id:a[0],m:a[1],n:a[2],how:a[3],val:a[4],why:a[5]}));
-let got={};const HP={mountain:'你收集的政大都站在這座山上',learning:'修課、學分和離畢業還有多遠',honor:'競賽和獎學金',career:'工作、實習、證照和履歷草稿',diverse:'志工、社團、國際活動和講座',personal:'這一頁維持原樣'};
+let got={};const HP={mountain:'你收集的政大都站在這座山上',learning:'修課、學分和離畢業還有多遠',honor:'競賽和獎學金',career:'工作、實習、證照和履歷草稿',diverse:'公共參與、社團、國際活動和講座',personal:'這一頁維持原樣'};
 const fst=f=>{const [a,b]=f.val();return a<b?0:got[f.id]?2:1};
 @@SCENE@@
 @@QUEST@@
 @@CV@@
 @@ME@@
+@@PLAN@@
 /* ---------- 手感：音效、彩帶游標、方向鍵 ---------- */
-const PU=(e,h)=>{if(e._h===h)return;e._h=h;e.innerHTML=h},SEL='button,label.pill',HOST='#tabs,#its,#rd,#evs,#nx,#nav,#one,#more,#cab,#mod,#show,#dlg';
+const PU=(e,h)=>{if(e._h===h)return;e._h=h;e.innerHTML=h},SEL='button,label.pill',HOST='#tabs,#its,#rd,#evs,#nx,#nav,#one,#more,#cab,#mod,#show,#dlg,#diag,#rib,#shop,#game';
 const tile=i=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" fill="#28447f"><g transform="translate(14 14) rotate(-12 18 18) scale(1.6)">${i}</g><g transform="translate(89 89) rotate(10 18 18) scale(1.6)">${i}</g></svg>`)}")`;
 let ac=null,bus,snd=true;try{snd=localStorage.getItem('mt-snd')!='0'}catch{}
 let ck=[0,-1];
@@ -257,7 +263,7 @@ const tune=e=>{const d=e.dataset;if(d.f){const f=FG.find(x=>x.id==d.f),r=FG.filt
 const tell=e=>{const d=e.dataset;if(d.f){const f=FG.find(x=>x.id==d.f),s=fst(f),[a,b]=f.val();return s==1?`箱子裡有新的公仔，因為你${f.how}了`:s==2?`${f.n}，${f.why()}`:`${f.n}，${f.how}，現在 ${Math.floor(a)}／${b}`}return d.h||(d.p?HP[d.p]:d.q&&Q[+d.q]?Q[+d.q].s:e.getAttribute('aria-label')||e.textContent.trim())};
 const cu={el:null,host:null,k:{},x:0,y:0,w:0,h:0,run:false,off:0};
 /* 畫面重畫後，找回同一個按鈕 */
-const twin=(e,h)=>{if(!h)return null;for(const k of['f','p','q','w','look','b','t','i'])if(e.dataset?.[k]!=null)return h.querySelector(`[data-${k}="${CSS.escape(e.dataset[k])}"]`);return null};
+const twin=(e,h)=>{if(!h)return null;for(const k of['f','p','q','w','look','b','t','i','st','g','r','wt','no2','gm','gc'])if(e.dataset?.[k]!=null)return h.querySelector(`[data-${k}="${CSS.escape(e.dataset[k])}"]`);return null};
 const hold=()=>{const a=document.activeElement,h=a&&a!=document.body?a.closest(HOST):null;return()=>{if(h&&!a.isConnected)twin(a,h)?.focus({preventScroll:true})}};
 function aim2(e,quiet){
   clearTimeout(cu.off);if(e===cu.el&&$('cu').classList.contains('on'))return;const b=$('cu'),r=e.getBoundingClientRect(),was=cu.el&&b.classList.contains('on');cu.el?.classList.remove('at');e.classList.add('at');
@@ -320,14 +326,14 @@ function next(o){const f=o.k=='desc'?FG.find(f=>f.m=='career'&&f.val()[0]<f.val(
 function ui(){
   const m=MOD[page],rd=cnt(0,1);const lost=hold();document.body.style.backgroundColor=m.b;$('pt').style.setProperty('--pt',tile(m.i));
   PU($('nav').firstElementChild,Object.entries(MOD).map(([k,v])=>`<button data-p="${k}" style="--b:${v.b}" ${k==page?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${v.i}</svg><span class="l">${v.n.replace('學習與','學習<br>與')}</span><span class="s">${v.s}</span>${MS.includes(k)?`<em>${cnt(k)}／5</em>`:k=='mountain'?`<em>${cnt()}／20</em>`+(rd?`<u aria-label="${rd} 個可以開箱">${rd}</u>`:''):''}</button>`).join(''));
-  $('home').hidden=page!='mountain';$('mod').hidden=page=='mountain';Q=quests();meUi();
+  $('home').hidden=page!='mountain';$('mod').hidden=page=='mountain';Q=quests();meUi();planUi();
   if(page!='mountain'){module();return lost()}
   const dark=items.filter(x=>!x.lit).length,q=Q[0];
   $('sum').textContent=`收集了 ${cnt()} 個政大公仔${dark?`，還有 ${dark} 盞燈沒亮`:''}`;
   $('one').className=rd?'g':'';PU($('one'),rd?`${GIFT}<small>有新的公仔</small><h2>${rd} 個箱子等你打開</h2><p>這些條件你早就做到了，打開看看是什麼</p><div class="btns"><button class="pill" data-f="${FG.find(f=>fst(f)==1).id}">開箱</button>${rd>2?'<button class="pill" data-all>全部打開</button>':''}</div>`:`<small>今天的一步</small><h2>${esc(q.t)}</h2><p>${esc(q.s)}${next(q)?`<br>${next(q)}`:''}</p><button class="pill" data-q="0">${q.go}</button>`);
   PU($('more'),`<h3>${rd?'今天可以做的':'也可以做這些'}</h3>`+Q.slice(rd?0:1,rd?3:4).map((o,i)=>qrow(o,i+(rd?0:1))).join(''));
   PU($('cab'),`<header><h2>政大公仔展示櫃</h2><b><span id="cn">${cnt()}</span><small>／20</small></b></header>`+MS.map(k=>`<section class="shelf" style="--b:${MOD[k].b}"><div><h3>${MOD[k].n}</h3><span class="pips" role="img" aria-label="${cnt(k)}／5">${FG.filter(f=>f.m==k).map(f=>`<i class="${['','rdy','on'][fst(f)]}"></i>`).join('')}</span>${cnt(k)==5?`<em class="stamp" data-k="${k}">集滿</em>`:''}<button data-p="${k}">去這一頁</button></div><div class="row5">${FG.filter(f=>f.m==k).map(card).join('')}</div></section>`).join(''));bumps();
-  PU($('rib'),`<h2>終極目標，畢業那條榮譽彩帶</h2><ul>`+ST.map((s,i)=>`<li><b>${s.n}</b><div class="sash" style="--k:${s.c};--w:4%"><i></i></div><span></span></li>`).join('')+`</ul><p class="note">達到任何一類就可以在畢業前申請。這裡依紀錄文字推估，結果以學校審查為準。門檻整理自《<a href="https://cd.nccu.edu.tw/uploads/ribbon/國立政治大學畢業典禮學士班五項傑出表現同學榮譽彩帶頒授要點.pdf">榮譽彩帶頒授要點</a>》112 年修正版，研究路線的五步是原型自訂</p>`);[...$('rib').querySelectorAll('li')].forEach((l,i)=>{l.querySelector('.sash').style.setProperty('--w',Math.max(4,prog[i][0]*100)+'%');l.lastElementChild.textContent=(prog[i][0]>=1?'看起來達到門檻了，':'')+prog[i][1]});lost();
+  lost();
 }
 const tb=(t,rows,extra='',h=['學期','名稱','內容'])=>`<section class="box"><h3>${t}${extra}</h3>${rows.length?`<div class="tr h">${h.map(x=>`<span>${x}</span>`).join('')}</div>`+rows.join(''):'<p class="note">還沒有紀錄</p>'}</section>`;
 const ln=(x,c)=>`<div class="tr"><span>${SEM[x.sem]}</span><b style="font-weight:500">${esc(x.n)}</b><span>${c}</span></div>`,rev=l=>[...l].sort((a,b)=>b.sem-a.sem);
@@ -337,7 +343,7 @@ function module(){
   if(page=='learning'){const g=raw.plan,l=Math.max(0,g.need-raw.credit);h+=`<section class="box"><h3>離畢業還有多遠<span class="new">白話版</span></h3><p class="big">${l} <small>學分，已經有 ${raw.credit}，需要 ${g.need}</small></p><ul class="todo">${plain(g.txt).map(x=>`<li>${esc(x[0])}<span>${esc(x[1])}</span></li>`).join('')||'<li>檢核上沒有列出缺項</li>'}</ul><p class="note" style="margin-top:12px">修課中的科目可能還沒算進去，畢業資格以教務處審核為準</p></section>`+tb('課程學習歷程',rev(ty('course')).map(x=>ln(x,esc(x.p)+(x.ge?'，通識':''))))}
   if(page=='honor')h+=tb('競賽榮譽',rev(ty('contest')).map(x=>ln(x,esc(x.p))))+tb('獎學金紀錄',rev(ty('award')).map(x=>ln(x,x.c>1?x.c+' 筆':'')));
   if(page=='career')h+=tb('實習與工作歷程',rev(ty('work')).map(x=>ln(x,x.t?`${esc(x.t)}，${x.h} 小時`:`<button class="pill" data-w="${esc(x.id)}">寫一句</button> ${x.h} 小時`)))+`<section class="box" id="cvb"></section>`+tb('專業證照',rev(ty('lang')).map(x=>ln(x,esc(x.p))));
-  if(page=='diverse'){const s=Q.findIndex(o=>o.k=='same');h+=tb('志工服務',rev(ty('vol')).map(x=>ln(x,x.h+' 小時')),'<span class="new">建議新增</span><button class="pill" data-vol>登錄一次</button>')+tb('社團活動',rev(ty('club')).map(x=>ln(x,x.p?esc(x.p):`<button class="pill" data-w="${esc(x.id)}">補上職稱</button>`)),s>=0?`<button class="pill" data-q="${s}">有名稱很像的社團</button>`:'')+tb('國際活動',rev(ty('intl')).map(x=>ln(x,esc(x.p))))+tb('培訓與講座',rev(ty('talk')).map(x=>ln(x,x.h?x.h+' 小時':'')))}
+  if(page=='diverse'){const s=Q.findIndex(o=>o.k=='same');h+=tb('社會影響及公共事務參與',rev(ty('vol')).map(x=>ln(x,`${PUB[x.kk]}，${x.h?x.h+' 小時':'沒填時數'}`)),'<span class="new">從現有紀錄整理</span><button class="pill" data-vol>登錄一次</button>')+tb('社團活動',rev(ty('club')).map(x=>ln(x,x.p?esc(x.p):`<button class="pill" data-w="${esc(x.id)}">補上職稱</button>`)),s>=0?`<button class="pill" data-q="${s}">有名稱很像的社團</button>`:'')+tb('國際活動',rev(ty('intl')).map(x=>ln(x,esc(x.p))))+tb('培訓與講座',rev(ty('talk')).map(x=>ln(x,x.h?x.h+' 小時':'')))}
   M.style.setProperty('--b',m.b);PU(M,h);if(page=='career')cvbox()}
 function cvbox(){
   $('cvb').innerHTML=`<h3>把紀錄變成履歷草稿<span class="new">新增</span></h3><select id="dir" aria-label="方向">${DIR.map((d,i)=>`<option value="${i}" ${i==dir?'selected':''}>${d[0]}</option>`).join('')}</select>${raw.avg?`<label class="ck"><input type="checkbox" id="avg" ${avg?'checked':''}>放入平均成績</label>`:''}<textarea id="cv" aria-label="履歷草稿">${esc(resume())}</textarea><button class="pill hot" id="copy">複製草稿</button><p class="note" style="margin-top:10px">只排列你寫過的內容，不會幫你編經歷。沒寫內容的工作不會放進來</p>`;
@@ -351,20 +357,22 @@ function reveal(id){
   D.innerHTML=`<div id="stage">${pop?GIFT+paper():''}</div><h2 aria-label="${f.n}">${[...f.n].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}</h2><p class="sub">${MOD[f.m].n}，${f.how}</p>${op?`<p class="why"><b>因為你做到了</b><br>${esc(f.why())}</p>`:`<p class="why">現在 ${Math.floor(a)}／${b}，還差 ${Math.ceil(b-a)}</p>`}<div class="btns">${s==1&&nq?`<button class="pill hot" data-f="${nq.id}">開下一個</button>`:''}${op?`<button class="pill" data-look="${id}">在山上看它</button>`:`<button class="pill hot" data-p="${f.m}">去${MOD[f.m].n}</button>`}<button class="pill" data-close>關閉</button></div>`;
   if(!D.open)up(D);else top();if(stu&&op){$('stage').prepend(stu.cv);stu.live(id)}else if(pic[id])$('stage').innerHTML=`<div class="fig off" style="padding:10px"><img src="${pic[id]}" alt="" style="max-width:230px"></div>`;
   if(s==1)refresh()}
-function open(f){form=f;const x=f.x,D=$('dlg');
+function open(f){form=f;const x=f.x,D=$('dlg');D.className='';
   D.innerHTML=f.k=='desc'?`<h2>${esc(x.n)}</h2><p class="sub">${SEM[x.sem]}，${x.h} 小時。回答三個小問題，就能寫成一句話</p><form id="fm"><label>你在那裡負責什麼<input type="text" id="f1" placeholder="例如 協助課程行政"></label><label>實際做了哪些事<input type="text" id="f2" placeholder="例如 整理教材、回覆學員問題"></label><label>後來有什麼不一樣<span>沒有數字也沒關係，不要硬編</span><input type="text" id="f3" placeholder="例如 上課當天不用再臨時找檔案"></label><label>寫成一句話<span>可以直接改</span><textarea id="f4" rows="3"></textarea></label><div class="btns"><button class="pill hot">點亮小屋</button><button type="button" class="pill" data-close>先不要</button></div></form>`
   :f.k=='pos'?`<h2>${esc(x.n)}</h2><p class="sub">${SEM[x.sem]}，你在社團裡的身分是什麼</p><form id="fm"><label>職稱或身分<input type="text" id="f4" placeholder="例如 社員、教學組長"></label><div class="btns"><button class="pill hot">點亮帳篷</button><button type="button" class="pill" data-close>先不要</button></div></form>`
   :f.k=='same'?`<h2>這是同一個社團嗎</h2><p class="sub">寫法不同，系統會當成兩個社團，經歷就會被拆開</p><form id="fm"><p style="font-size:21px;font-weight:900">${esc(f.a)}<br>${esc(f.b2)}</p><div class="btns"><button class="pill hot">是同一個</button><button type="button" class="pill" data-no>不是</button></div></form>`
-  :`<h2>登錄志工服務</h2><p class="sub">累計 200 小時就達到志工彩帶的門檻</p><form id="fm"><label>做了什麼服務<input type="text" id="f4" placeholder="例如 包種茶節導覽"></label><label>幾個小時<input type="number" id="f5" min="0.5" max="500" step="0.5" inputmode="decimal"></label><div class="btns"><button class="pill hot">登錄</button><button type="button" class="pill" data-close>先不要</button></div></form>`;
+  :f.k=='skill'?`<h2>寫一項技能專長</h2><p class="sub">你真的會、別人問得到的就可以</p><form id="fm"><label>技能<input type="text" id="f4" placeholder="例如 用 Excel 做報表"></label><div class="btns"><button class="pill hot">加上去</button><button type="button" class="pill" data-close>先不要</button></div></form>`
+  :`<h2>登錄公共參與</h2><p class="sub">正式版會帶你到原系統的「培訓與講座」填，不另外開欄位</p><form id="fm"><label>哪一種<select id="f6">${PUB.map((p,i)=>`<option value="${i}">${p}</option>`).join('')}</select></label><label>做了什麼<input type="text" id="f4" placeholder="例如 包種茶節導覽"></label><label>幾個小時<input type="number" id="f5" min="0.5" max="500" step="0.5" inputmode="decimal"></label><div class="btns"><button class="pill hot">登錄</button><button type="button" class="pill" data-close>先不要</button></div></form>`;
   if(f.k=='desc'){let man=false;const c=()=>{if(!man)$('f4').value=['f1','f2','f3'].map(i=>$(i).value.trim().replace(/[，。]+$/,'')).filter(Boolean).join('，')};['f1','f2','f3'].forEach(i=>$(i).oninput=c);$('f4').oninput=()=>man=true}
   D.querySelector('[data-no]')?.addEventListener('click',()=>{ed.apart.push(f.a+f.b2);D.close();refresh()});
   $('fm').onsubmit=e=>{e.preventDefault();const v=$('f4')?.value.trim();let id=x?.id,msg='多亮了一盞燈';
     if(f.k!='same'&&!v){$('f4').focus();say('先寫一點點就好');return sfx('no')}
     const bf=cnt(0,1);if(f.k=='desc')ed.desc[id]=v;if(f.k=='pos')ed.pos[id]=v;
     if(f.k=='same'){ed.alias[f.b2]=f.a;Object.keys(ed.alias).forEach(k=>ed.alias[k]==f.b2&&(ed.alias[k]=f.a));msg='合併好了';id=null}
-    if(f.k=='vol'){const h=+$('f5').value;if(!(h>0)){$('f5').focus();say('填一下時數');return sfx('no')}ed.vol.push({n:v,h});msg=`志工彩帶多了 ${h} 小時`;id='vol|'+now+'|'+v}
+    if(f.k=='skill'){ed.skill.push(v);msg='技能專長多了一項';id=null}
+    if(f.k=='vol'){const h=+$('f5').value;if(!(h>0)){$('f5').focus();say('填一下時數');return sfx('no')}const kk=+$('f6').value;ed.vol.push({n:v,h,kk});msg=(kk<2?'志工彩帶':'公共參與')+`多了 ${h} 小時`;id='vol|'+now+'|'+v}
     D.close();T=now;build();refresh(1);say(cnt(0,1)>bf?'有新的公仔可以開箱':msg);if(id&&page=='mountain'){$('scene').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});pick(id,true);setTimeout(()=>three?.burst(id),650)}};
-  up(D)}
+  if(!D.open)up(D)}
 let ts;const say=m=>{const e=$('toast');top();sfx('pop');e.textContent=m;e.classList.add('on');clearTimeout(ts);ts=setTimeout(()=>e.classList.remove('on'),2600)};
 const deselect=()=>{three?.sel(null);three?.wide();$('pick').hidden=true};
 function pick(id,near){
@@ -375,7 +383,7 @@ function pick(id,near){
 function refresh(act){grade(act);prog=strands(T);$('t').max=now;$('t').value=T;line();if(three){three.sync();three.set(prog);three.paint();three.stage(Object.fromEntries(FG.map(f=>[f.id,T==now?fst(f):0])))}ui()}
 function go(p){document.querySelectorAll('dialog[open]').forEach(d=>d.close());page=MOD[p]?p:'mountain';try{history.replaceState(null,'','#'+page)}catch{}refresh();scrollTo(0,0);const M=document.querySelector('main');M.classList.remove('enter');void M.offsetWidth;M.classList.add('enter');clearTimeout(go.t);go.t=setTimeout(()=>M.classList.remove('enter'),700)}
 let pl=0;function play(){clearInterval(pl);deselect();if(calm)return;T=0;refresh();pl=setInterval(()=>{if(T>=now)return clearInterval(pl);T++;refresh();sfx('tick',T)},900)}
-function load(j,sample){raw=read(j);const ys=[...raw.course.map(c=>c.ay),...raw.terms.map(t=>t[0])].filter(Boolean);base=Math.min(...ys);now=Math.max(...raw.course.map(c=>ix(c.ay,c.s)),...raw.terms.map(t=>ix(...t)));T=now;ed={desc:{},pos:{},alias:{},apart:[],vol:[]};got={};was=null;three?.clear();build();if(sample)FG.forEach(f=>{if(fst(f)&&!['siwei','pangolin','gondola'].includes(f.id))got[f.id]=1});refresh();play()}
+function load(j,sample){raw=read(j);const ys=[...raw.course.map(c=>c.ay),...raw.terms.map(t=>t[0])].filter(Boolean);base=Math.min(...ys);now=Math.max(...raw.course.map(c=>ix(c.ay,c.s)),...raw.terms.map(t=>ix(...t)));T=now;ed=blank();got={};was=null;three?.clear();build();if(sample)FG.forEach(f=>{if(fst(f)&&!['siwei','pangolin','gondola'].includes(f.id))got[f.id]=1});refresh();play()}
 async function take(f){if(!f)return;try{const j=JSON.parse(await f.text());read(j);own=true;page='mountain';load(j);say(`你有 ${cnt(0,1)} 個公仔可以開箱`)}catch(e){console.warn(e);say('讀不到，請放入全人系統的「資料格式化匯出」檔')}}
 document.addEventListener('click',e=>{const c=k=>e.target.closest(`[data-${k}]`),p=c('p'),q=c('q'),f=c('f'),w=c('w'),l=c('look'),bb=c('b'),tt=c('t'),ii=c('i'),w1=c('w1');
   const b=e.target.closest(SEL);if(b&&!b.matches('#play,#sound,[data-all]')&&!(f&&fst(FG.find(x=>x.id==f.dataset.f))==1)&&!ii&&!w1)sfx(b.matches('[data-close],[data-no]')?'back':'ok',tune(b));
@@ -393,7 +401,7 @@ $('shot').onclick=async()=>{if(!three)return;deselect();try{await document.fonts
   im.forEach((f,i)=>{const k=new Image();k.onload=()=>{g.drawImage(k,28+i*148,1172,136,136);g.fillStyle='#28447f';g.textAlign='center';g.font='700 22px "Chiron GoRound TC",sans-serif';g.fillText(f.n,96+i*148,1330);if(!--n)done()};k.src=pic[f.id]})};
 const boot=async()=>{try{if(!G)throw 0;await new Promise(r=>setTimeout(r,30));FIGS=await figures(G,toonKit(G));await TOY.loadToyParts(b64($('toybin').textContent));$('figbin').textContent=$('toybin').textContent='';three=init();stu=studio();['capybara'].forEach(stu.snap);refresh();play();doll=closet();hero=three.mount(person);hero.wear(look)}catch(e){console.warn(e)}};
 wire();
-const start=d=>{const h=location.hash.slice(1);if(MOD[h])page=h;load(SAMPLE,1);if(d&&d.ed){ed=d.ed;got=d.got;build();refresh()}boot()};
+const start=d=>{const h=location.hash.slice(1);if(MOD[h])page=h;load(SAMPLE,1);if(d&&d.ed){ed={...blank(),...d.ed};got=d.got;build();refresh()}boot()};
 window.claude?.hot?.snapshot?.(()=>own?{}:{ed,got});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
